@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ab9924876-lang.github.io/yotzrim-besimcha/sitemap.xml
