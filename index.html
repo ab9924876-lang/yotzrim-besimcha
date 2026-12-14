@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>עמותת יוצרים בשמחה (ע"ר) | מכניסים אור, שמחה ותקווה</title>
+  <meta name="description" content="עמותת יוצרים בשמחה (ע&quot;ר 580831154) פועלת למען שימוח חולים בבתי חולים, אירועי בת מצווה ליתומות, וסיוע נרחב לנזקקים ולמשפחות במצוקה.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary: #f59e0b;
+      --secondary-hover: #d97706;
+      --accent: #ec4899;
+      --accent-purple: #8b5cf6;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --bg-light: #f8fafc;
+      --bg-white: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.12);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Heebo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #f59e0b, #ec4899, #3b82f6);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-light);
+    }
+
+    .btn-donate-nav {
+      background: linear-gradient(135deg, var(--secondary), #ea580c);
+      color: white !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-donate-nav:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 150px 5% 90px;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.12), transparent 50%),
+                  #ffffff;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--primary-light);
+      padding: 7px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--primary);
+      max-width: 900px;
+      margin: 0 auto 24px;
+      line-height: 1.25;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .hero h2 span {
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto 36px;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--secondary), #ea580c);
+      color: white;
+      text-decoration: none;
+      padding: 15px 34px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: 600;
+      border: 2px solid #e2e8f0;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    /* Stats Bar */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1050px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid #f1f5f9;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: 'Rubik', sans-serif;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Pillars / Programs */
+    .section {
+      padding: 90px 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h3 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: 'Rubik', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .program-card {
+      background: white;
+      padding: 36px 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #f1f5f9;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .program-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .program-icon-box {
+      width: 65px;
+      height: 65px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 22px;
+    }
+
+    .card-hospital .program-icon-box { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
+    .card-batmitzvah .program-icon-box { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+    .card-needy .program-icon-box { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+    .card-workshops .program-icon-box { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
+
+    .program-card h4 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .program-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex-grow: 1;
+    }
+
+    /* Video Section */
+    .video-section {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      padding: 90px 5%;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .video-box {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #0f172a;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-content {
+      padding: 24px;
+    }
+
+    .video-content h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .video-content p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Donation & Transparency */
+    .donation-section {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: white;
+      padding: 100px 5%;
+      position: relative;
+    }
+
+    .donation-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .donation-info h3 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .donation-info p {
+      font-size: 17px;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .ngo-credentials {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 18px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 24px;
+    }
+
+    .ngo-credentials div {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .ngo-credentials div strong {
+      color: var(--secondary);
+    }
+
+    .bank-card {
+      background: white;
+      color: var(--text-dark);
+      padding: 36px 32px;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .bank-card h4 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .bank-card .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+    }
+
+    .bank-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 15px;
+    }
+
+    .bank-detail-row .label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .bank-detail-row .val {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 24px;
+      background: linear-gradient(135deg, var(--secondary), #ea580c);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.45);
+    }
+
+    /* WhatsApp floating button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    /* Footer */
+    footer {
+      background: #0b1329;
+      color: #94a3b8;
+      padding: 50px 5% 30px;
+      font-size: 14px;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 30px;
+      margin-bottom: 25px;
+    }
+
+    .footer-brand {
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 868px) {
+      .navbar { padding: 0 20px; height: 70px; }
+      .nav-links { display: none; }
+      .hero { padding: 120px 20px 60px; }
+      .hero h2 { font-size: 32px; }
+      .hero p { font-size: 17px; }
+      .donation-container { grid-template-columns: 1fr; gap: 40px; }
+      .stats-container { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/972587191776?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A4%D7%A0%D7%99%D7%AA%D7%99%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%9E%D7%95%D7%AA%D7%AA%20%D7%99%D7%95%D7%A6%D7%A8%D7%99%D7%9D%20%D7%91%D7%A9%D7%9E%D7%97%D7%94" target="_blank" class="whatsapp-float" title="פנייה בוואטסאפ">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <div class="brand-icon">
+        <i class="fas fa-heart"></i>
+      </div>
+      <div class="brand-text">
+        <h1>יוצרים בשמחה</h1>
+        <span>עמותה רשומה (ע"ר 580831154)</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">אודות</a></li>
+      <li><a href="#programs">פעילויות העמותה</a></li>
+      <li><a href="#videos">רואים את השמחה</a></li>
+      <li><a href="#donate" class="btn-donate-nav"><i class="fas fa-hand-holding-heart"></i> היו שותפים לעשייה</a></li>
+    </ul>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="about">
+    <div class="badge-pill">
+      <i class="fas fa-sparkles"></i>
+      עמותת יוצרים בשמחה (ע"ר 580831154)
+    </div>
+    <h2>
+      מכניסים <span>אור, שמחה ותקווה</span><br>
+      במקומות שבהם הכי זקוקים להם
+    </h2>
+    <p>
+      אנו פועלים במסירות ובאהבה כדי להביא חיוך וחיבוק חם לילדים ולחולים במחלקות האשפוז, לחגוג אירועי בת מצווה מרגשים ומפוארים ליתומות, ולהעניק תמיכה וסיוע נרחב למשפחות נזקקות.
+    </p>
+    <div class="hero-buttons">
+      <a href="#donate" class="btn-main">
+        <i class="fas fa-gift"></i>
+        קחו חלק בעשייה
+      </a>
+      <a href="#videos" class="btn-secondary">
+        <i class="fas fa-play"></i>
+        צפו בפעילויות בשטח
+      </a>
+    </div>
+
+    <!-- Impact Stats -->
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-desc">נתינה מהלב למען הקהילה</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">עשרות</div>
+        <div class="stat-desc">אירועי בת מצווה מרגשים ליתומות</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100+</div>
+        <div class="stat-desc">ביקורים ושימוח בבתי חולים</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">אלפי</div>
+        <div class="stat-desc">חיוכים ותקווה ברגעי משבר</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs & Activities -->
+  <section class="section" id="programs">
+    <div class="section-title">
+      <h3>ערוצי הפעילות והחסד של העמותה</h3>
+      <p>כל פעילות נולדה מתוך רגישות עמוקה ומטרה אחת: לחבק, לחזק ולרומם את רוחם של הזקוקים לכך ביותר.</p>
+    </div>
+
+    <div class="programs-grid">
+      <!-- Card 1 -->
+      <div class="program-card card-hospital">
+        <div class="program-icon-box">
+          <i class="fas fa-hospital-user"></i>
+        </div>
+        <h4>שימוח בבתי חולים ובמחלקות ילדים</h4>
+        <p>
+          צוותי העמותה מגיעים אל מחלקות האשפוז עם מוזיקה מקפיצה, בובות ענק, כנפי אור זוהרות והפעלות מרגשות. אנו משכיחים את הכאב ומחזירים את האור והחיוך לפניהם של הילדים וההורים המותשים.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="program-card card-batmitzvah">
+        <div class="program-icon-box">
+          <i class="fas fa-crown"></i>
+        </div>
+        <h4>אירועי בת מצווה מרגשים ליתומות</h4>
+        <p>
+          נערה שאיבדה הורה או גדלה בצל מצוקה כלכלית ראויה להרגיש כמו נסיכה ביום חגה. אנו מפיקים אירוע בת מצווה מלא ומפואר: אולם, צילום, מוזיקה, תוכנית אמנותית, מתנות יקרות ערך וזיכרון מתוק לכל החיים.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="program-card card-needy">
+        <div class="program-icon-box">
+          <i class="fas fa-hands-helping"></i>
+        </div>
+        <h4>סיוע ותמיכה למשפחות נזקקות</h4>
+        <p>
+          עזרה ישירה ומכבדת למשפחות שנקלעו למשבר כלכלי קשה, חלוקת סלי מזון בחגים, מלגות וסיוע כספי דחוף המאפשרים להורים להעמיד בית שקט ויציב לילדיהם.
+        </p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="program-card card-workshops">
+        <div class="program-icon-box">
+          <i class="fas fa-music"></i>
+        </div>
+        <h4>הפעלות שמחה והעצמה לחינוך מיוחד</h4>
+        <p>
+          הפעלות ייחודיות המותאמות במיוחד לילדים ונוער עם צרכים מיוחדים ובמוסדות רווחה – הרקדות נעלי קפיצה, ג'אמפולינות ומתחמי תופים המעניקים חוויית שחרור, שמחה והעצמה עצמית.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos Section -->
+  <section class="video-section" id="videos">
+    <div class="section-title">
+      <h3>רואים את השמחה בעיניים</h3>
+      <p>הצצה קטנה לרגעים גדולים של אנרגיה, שמחה וחיבור אנושי מתוך הפעילויות שלנו בשטח</p>
+    </div>
+
+    <div class="video-grid">
+      <!-- Video 1 -->
+      <div class="video-box">
+        <div class="video-wrapper">
+          <iframe src="https://drive.google.com/file/d/1yFqNdCJonE1QLR-sanA3X3HhuEaklbli/preview" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="video-content">
+          <h4>הרקדות ואנרגיה שמדביקות את כולם</h4>
+          <p>הפעלות קצביות ומרגשות עם מקפצות וציוד ייחודי שפותחות את הלב ומעלות חיוך על כל פנים.</p>
+        </div>
+      </div>
+
+      <!-- Video 2 -->
+      <div class="video-box">
+        <div class="video-wrapper">
+          <iframe src="https://drive.google.com/file/d/1gwNSePpmPfehjWg9qS6mb4JzFZpZ12-a/preview" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="video-content">
+          <h4>מתחמי פעילות בטוחים ושמחים</h4>
+          <p>ציוד הפעלה מגוון המותאם לילדים, המאפשר לכל אחד להשתתף, לקפוץ, לשמוח ולהרגיש אהוב.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donation & Transparency Section -->
+  <section class="donation-section" id="donate">
+    <div class="donation-container">
+      <div class="donation-info">
+        <h3>היו שותפים בהדלקת האור</h3>
+        <p>
+          כל תרומה שלכם מאפשרת לנו להגיע לעוד ילד במחלקה, לעוד נערה יתומה שמחכה לחגוג את בת המצווה שלה, ולעוד משפחה שנמצאת במצוקה. יחד איתכם, אנחנו יוצרים שמחה אמיתית.
+        </p>
+
+        <div class="ngo-credentials">
+          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 6px;"></i> <strong>שם רשמי:</strong> עמותת יוצרים בשמחה (ע"ר)</div>
+          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 6px;"></i> <strong>מספר עמותה:</strong> 580831154</div>
+          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 6px;"></i> <strong>כתובת:</strong> תלמוד ירושלמי 22, בית שמש</div>
+          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 6px;"></i> <strong>מייל רשמי:</strong> yotzrimbesimcha@gmail.com</div>
+        </div>
+      </div>
+
+      <!-- Bank Card -->
+      <div class="bank-card">
+        <h4>פרטי העברה בנקאית ישירה</h4>
+        <div class="subtitle">התרומה מועברת ישירות לחשבון הרשמי של העמותה</div>
+
+        <div class="bank-detail-row">
+          <span class="label">שם המוטב</span>
+          <span class="val">עמותת יוצרים בשמחה</span>
+        </div>
+        <div class="bank-detail-row">
+          <span class="label">בנק</span>
+          <span class="val">מרכנתיל דיסקונט (17)</span>
+        </div>
+        <div class="bank-detail-row">
+          <span class="label">סניף</span>
+          <span class="val">725 (בית שמש)</span>
+        </div>
+        <div class="bank-detail-row">
+          <span class="label">מספר חשבון</span>
+          <span class="val">69179</span>
+        </div>
+
+        <button class="copy-btn" onclick="copyBankDetails()">
+          <i class="far fa-copy"></i>
+          <span>העתקת פרטי החשבון להעברה</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        עמותת יוצרים בשמחה (ע"ר 580831154)
+      </div>
+      <div class="footer-links">
+        <a href="#about">אודות</a>
+        <a href="#programs">פעילויות</a>
+        <a href="#videos">סרטונים</a>
+        <a href="#donate">תרומות</a>
+        <a href="mailto:yotzrimbesimcha@gmail.com">יצירת קשר</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 עמותת יוצרים בשמחה. כל הזכויות שמורות. נבנה באהבה למען הקהילה.
+    </div>
+  </footer>
+
+  <script>
+    function copyBankDetails() {
+      const text = 'העברה בנקאית לעמותת יוצרים בשמחה (ע"ר 580831154):\nבנק מרכנתיל (17), סניף 725, חשבון 69179';
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn span');
+        const oldText = btn.textContent;
+        btn.textContent = 'הפרטים הועתקו בהצלחה!';
+        setTimeout(() => { btn.textContent = oldText; }, 2500);
+      }).catch(err => {
+        alert(text);
+      });
+    }
+  </script>
+</body>
+</html>
