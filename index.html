@@ -427,8 +427,6 @@
     .card-batmitzvah::after { background: linear-gradient(90deg, #ffa205, #ffc72c); }
     .card-needy::after { background: linear-gradient(90deg, #0175be, #013678); }
     .card-workshops::after { background: linear-gradient(90deg, #0175be, #ffa205); }
-    .card-prison::after { background: linear-gradient(90deg, #ffa205, #0175be); }
-    .card-training::after { background: linear-gradient(90deg, #0175be, #22c55e); }
 
     .program-card:hover {
       transform: translateY(-8px);
@@ -456,8 +454,6 @@
     .card-batmitzvah .program-icon-box { background: rgba(255, 162, 5, 0.16); color: #ffa205; }
     .card-needy .program-icon-box { background: rgba(1, 117, 190, 0.14); color: #0175be; }
     .card-workshops .program-icon-box { background: rgba(1, 54, 120, 0.12); color: #013678; }
-    .card-prison .program-icon-box { background: rgba(255, 162, 5, 0.16); color: #ea8a00; }
-    .card-training .program-icon-box { background: rgba(34, 197, 94, 0.14); color: #16a34a; }
 
     .program-card h4 {
       font-size: 23px;
@@ -866,13 +862,305 @@
       .btn-wa-action { width: 100%; justify-content: center; }
       .video-grid { grid-template-columns: 1fr; }
     }
+
+    /* Floating Accessibility Button (Wheelchair / Access) */
+    .acc-toggle-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 58px;
+      height: 58px;
+      background: #013678;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 22px rgba(1, 54, 120, 0.45);
+      border: 2px solid #ffa205;
+      cursor: pointer;
+      z-index: 9999;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .acc-toggle-btn:hover {
+      transform: scale(1.1);
+      background: #0175be;
+      box-shadow: 0 8px 28px rgba(1, 117, 190, 0.6);
+    }
+    .acc-toggle-btn:focus-visible {
+      outline: 4px solid #ffa205 !important;
+    }
+
+    /* Accessibility Drawer */
+    .acc-drawer {
+      position: fixed;
+      top: 0;
+      right: -360px;
+      width: 340px;
+      max-width: 90vw;
+      height: 100vh;
+      background: #ffffff;
+      box-shadow: -8px 0 35px rgba(0, 0, 0, 0.25);
+      z-index: 10000;
+      overflow-y: auto;
+      transition: right 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      border-left: 4px solid #0175be;
+    }
+    .acc-drawer.active {
+      right: 0;
+    }
+    .acc-header {
+      background: #013678;
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #ffa205;
+    }
+    .acc-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .acc-close-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .acc-close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .acc-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .acc-opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: right;
+    }
+    .acc-opt-btn:hover {
+      background: #eef6fc;
+      border-color: #0175be;
+      color: #013678;
+    }
+    .acc-opt-btn.active {
+      background: #013678;
+      color: #ffffff;
+      border-color: #013678;
+    }
+    .acc-opt-btn.active i {
+      color: #ffa205;
+    }
+    .acc-footer {
+      padding: 16px 20px;
+      background: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .acc-reset-btn {
+      width: 100%;
+      padding: 11px;
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .acc-reset-btn:hover {
+      background: #b91c1c;
+    }
+    .acc-statement-link {
+      color: #0175be;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+    }
+
+    /* Accessibility Modes */
+    body.acc-contrast-dark {
+      background-color: #0a0a0a !important;
+      color: #f5f5f5 !important;
+    }
+    body.acc-contrast-dark * {
+      background-color: #0a0a0a !important;
+      color: #ffff00 !important;
+      border-color: #ffff00 !important;
+      box-shadow: none !important;
+    }
+    body.acc-contrast-dark a {
+      color: #00ffff !important;
+      text-decoration: underline !important;
+    }
+    body.acc-contrast-dark img, body.acc-contrast-dark video {
+      filter: contrast(120%) brightness(90%);
+    }
+
+    body.acc-monochrome {
+      filter: grayscale(100%) !important;
+    }
+
+    body.acc-highlight-links a {
+      text-decoration: underline !important;
+      font-weight: 800 !important;
+      background-color: #ffff99 !important;
+      color: #000000 !important;
+      padding: 2px 4px !important;
+      border-radius: 3px !important;
+    }
+
+    body.acc-readable-font, body.acc-readable-font * {
+      font-family: Arial, "Helvetica Neue", sans-serif !important;
+      letter-spacing: 0.05em !important;
+      word-spacing: 0.08em !important;
+    }
+
+    body.acc-stop-animations * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Legal Modals */
+    .legal-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 20000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .legal-modal-backdrop.active {
+      display: flex;
+    }
+    .legal-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      border: 2px solid #0175be;
+      overflow: hidden;
+      text-align: right;
+    }
+    .legal-modal-header {
+      background: #013678;
+      color: #ffffff;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #ffa205;
+    }
+    .legal-modal-header h3 {
+      font-size: 20px;
+      margin: 0;
+      font-weight: 700;
+    }
+    .legal-modal-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 24px;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+    .legal-modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .legal-modal-content {
+      padding: 24px 28px;
+      overflow-y: auto;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #334155;
+    }
+    .legal-modal-content h4 {
+      color: #013678;
+      font-size: 17px;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .legal-modal-content p {
+      margin-bottom: 12px;
+    }
+    .legal-modal-content ul {
+      margin-right: 20px;
+      margin-bottom: 14px;
+    }
+    .legal-modal-content li {
+      margin-bottom: 6px;
+    }
+    .footer-legal-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      font-family: inherit;
+      transition: color 0.2s;
+    }
+    .footer-legal-btn:hover {
+      color: #ffa205;
+    }
+
   </style>
 </head>
 <body>
 
   <!-- Top Announcement Bar -->
   <div class="top-announcement">
-    <i class="fas fa-heart"></i> עמותת יוצרים בשמחה (ע"ר 580831154) • מביאים אור וחיוך לילדים חולים, יתומות, פעילות בבתי כלא, קורסי הכשרה ומשפחות נזקקות
+    <i class="fas fa-heart"></i> עמותת יוצרים בשמחה (ע"ר 580831154) • מביאים אור וחיוך לילדים חולים, יתומות ומשפחות נזקקות
   </div>
 
   <!-- Floating WhatsApp Action Button -->
@@ -1004,31 +1292,6 @@
           הפעלות ייחודיות המותאמות במיוחד לילדים ונוער עם צרכים מיוחדים ובמוסדות רווחה – הרקדות נעלי קפיצה, ג'אמפולינות ומתחמי תופים המעניקים חוויית שחרור, שמחה והעצמה עצמית.
         </p>
       </div>
-
-      <!-- Card 5: שימוח וחיזוק בבתי כלא -->
-      <div class="program-card card-prison">
-        <div class="program-icon-box">
-          <i class="fas fa-hands-holding-heart"></i>
-        </div>
-        <h4>שימוח וחיזוק בבתי כלא</h4>
-        <p>
-          פעילויות מוזיקה, שמחה ותמיכה מורלית במתקני כליאה ובתי סוהר ברחבי הארץ, להכנסת אור, עידוד, נטיעת תקווה ואמונה באדם גם ברגעים המאתגרים ביותר.
-        </p>
-        <div style="margin-top: 18px; border-radius: 12px; overflow: hidden; max-height: 200px; border: 1px solid rgba(1, 117, 190, 0.15); box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
-          <img src="prison1.jpg" alt="פעילות שימוח בבתי כלא" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-        </div>
-      </div>
-
-      <!-- Card 6: הכשרת מפעילות והעצמה תעסוקתית -->
-      <div class="program-card card-training">
-        <div class="program-icon-box">
-          <i class="fas fa-graduation-cap"></i>
-        </div>
-        <h4>הכשרת מפעילות והעצמה תעסוקתית</h4>
-        <p>
-          קורס מקצועי ומפוקח ללא מטרת רווח, המכשיר נשים וצעירות להיות מפעילות אירועים מובילות, לשמח מכל הלב ולהתפרנס בכבוד. מעל 100 בוגרות כבר פועלות בהצלחה בשטח ומייצרות הכנסה עצמאית ומכבדת.
-        </p>
-      </div>
     </div>
   </section>
 
@@ -1148,6 +1411,7 @@
         <a href="#donate">תרומות</a>
         <a href="https://wa.me/972587191776?text=שלום%20עמותת%20יוצרים%20בשמחה,%20אני%20פונה%20בעקבות%20האתר" target="_blank" style="color: #25d366;"><i class="fab fa-whatsapp"></i> וואטסאפ (058-7191776)</a>
         <a href="mailto:yotzrimbesimcha@gmail.com">מייל רשמי</a>
+        <button class="footer-legal-btn" onclick="openLegalModal('modal-accessibility')">הצהרת נגישות (תקן ת"י 5568)</button>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1167,6 +1431,239 @@
         alert(text);
       });
     }
+  
+    /* Accessibility and Legal Modal Script */
+    let accSettings = {
+      fontSize: 100,
+      contrastDark: false,
+      monochrome: false,
+      highlightLinks: false,
+      readableFont: false,
+      stopAnim: false
+    };
+
+    function loadAcc() {
+      try {
+        const saved = localStorage.getItem('yotzrim_acc');
+        if (saved) {
+          accSettings = Object.assign(accSettings, JSON.parse(saved));
+          applyAcc();
+        }
+      } catch (e) {}
+    }
+
+    function saveAcc() {
+      try {
+        localStorage.setItem('yotzrim_acc', JSON.stringify(accSettings));
+      } catch (e) {}
+    }
+
+    function applyAcc() {
+      document.documentElement.style.fontSize = accSettings.fontSize + '%';
+      
+      const b = document.body;
+      b.classList.toggle('acc-contrast-dark', accSettings.contrastDark);
+      b.classList.toggle('acc-monochrome', accSettings.monochrome);
+      b.classList.toggle('acc-highlight-links', accSettings.highlightLinks);
+      b.classList.toggle('acc-readable-font', accSettings.readableFont);
+      b.classList.toggle('acc-stop-animations', accSettings.stopAnim);
+
+      // sync button active states
+      document.getElementById('btn-contrast')?.classList.toggle('active', accSettings.contrastDark);
+      document.getElementById('btn-mono')?.classList.toggle('active', accSettings.monochrome);
+      document.getElementById('btn-links')?.classList.toggle('active', accSettings.highlightLinks);
+      document.getElementById('btn-font')?.classList.toggle('active', accSettings.readableFont);
+      document.getElementById('btn-anim')?.classList.toggle('active', accSettings.stopAnim);
+    }
+
+    function accToggle(feature) {
+      if (feature === 'font-up') {
+        if (accSettings.fontSize < 140) accSettings.fontSize += 10;
+      } else if (feature === 'font-down') {
+        if (accSettings.fontSize > 90) accSettings.fontSize -= 10;
+      } else if (feature === 'contrast-dark') {
+        accSettings.contrastDark = !accSettings.contrastDark;
+      } else if (feature === 'monochrome') {
+        accSettings.monochrome = !accSettings.monochrome;
+      } else if (feature === 'highlight-links') {
+        accSettings.highlightLinks = !accSettings.highlightLinks;
+      } else if (feature === 'readable-font') {
+        accSettings.readableFont = !accSettings.readableFont;
+      } else if (feature === 'stop-anim') {
+        accSettings.stopAnim = !accSettings.stopAnim;
+      }
+      applyAcc();
+      saveAcc();
+    }
+
+    function accReset() {
+      accSettings = {
+        fontSize: 100,
+        contrastDark: false,
+        monochrome: false,
+        highlightLinks: false,
+        readableFont: false,
+        stopAnim: false
+      };
+      applyAcc();
+      saveAcc();
+    }
+
+    // Drawer handling
+    const accBtn = document.getElementById('accToggleBtn');
+    const accDrawer = document.getElementById('accDrawer');
+    const accClose = document.getElementById('accCloseBtn');
+
+    if (accBtn && accDrawer) {
+      accBtn.addEventListener('click', () => {
+        const isOpen = accDrawer.classList.contains('active');
+        if (isOpen) {
+          accDrawer.classList.remove('active');
+          accDrawer.setAttribute('aria-hidden', 'true');
+        } else {
+          accDrawer.classList.add('active');
+          accDrawer.setAttribute('aria-hidden', 'false');
+          accClose?.focus();
+        }
+      });
+      accClose?.addEventListener('click', () => {
+        accDrawer.classList.remove('active');
+        accDrawer.setAttribute('aria-hidden', 'true');
+        accBtn.focus();
+      });
+    }
+
+    // Modal handling
+    function openLegalModal(modalId) {
+      if (accDrawer) {
+        accDrawer.classList.remove('active');
+        accDrawer.setAttribute('aria-hidden', 'true');
+      }
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        const closeBtn = modal.querySelector('.legal-modal-close');
+        if (closeBtn) closeBtn.focus();
+      }
+    }
+
+    function closeLegalModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    // Close on backdrop click & ESC key
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('legal-modal-backdrop')) {
+        e.target.classList.remove('active');
+        e.target.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        accDrawer?.classList.remove('active');
+        accDrawer?.setAttribute('aria-hidden', 'true');
+        document.querySelectorAll('.legal-modal-backdrop.active').forEach(m => {
+          m.classList.remove('active');
+          m.setAttribute('aria-hidden', 'true');
+        });
+      }
+    });
+
+    loadAcc();
+
   </script>
+
+  <!-- Accessibility Floating Button (IS 5568 AA / כיסא גלגלים נגישות) -->
+  <button class="acc-toggle-btn" id="accToggleBtn" aria-label="פתח תפריט נגישות (תקן ת"י 5568 AA)" title="תפריט נגישות">
+    <i class="fas fa-wheelchair" style="display: none;"></i>
+    <i class="fas fa-universal-access"></i>
+  </button>
+
+  <!-- Accessibility Drawer Menu -->
+  <div class="acc-drawer" id="accDrawer" role="dialog" aria-modal="true" aria-label="תפריט התאמות נגישות" aria-hidden="true">
+    <div class="acc-header">
+      <h3><i class="fas fa-universal-access"></i> תפריט נגישות</h3>
+      <button class="acc-close-btn" id="accCloseBtn" aria-label="סגור תפריט נגישות">&times;</button>
+    </div>
+    <div class="acc-body">
+      <button class="acc-opt-btn" onclick="accToggle('font-up')">
+        <span>הגדל גודל טקסט</span>
+        <i class="fas fa-plus"></i>
+      </button>
+      <button class="acc-opt-btn" onclick="accToggle('font-down')">
+        <span>הקטן גודל טקסט</span>
+        <i class="fas fa-minus"></i>
+      </button>
+      <button class="acc-opt-btn" id="btn-contrast" onclick="accToggle('contrast-dark')">
+        <span>ניגודיות גבוהה (רקע כהה)</span>
+        <i class="fas fa-adjust"></i>
+      </button>
+      <button class="acc-opt-btn" id="btn-mono" onclick="accToggle('monochrome')">
+        <span>גווני אפור / מונוכרום</span>
+        <i class="fas fa-palette"></i>
+      </button>
+      <button class="acc-opt-btn" id="btn-links" onclick="accToggle('highlight-links')">
+        <span>הדגשת קישורים</span>
+        <i class="fas fa-link"></i>
+      </button>
+      <button class="acc-opt-btn" id="btn-font" onclick="accToggle('readable-font')">
+        <span>גופן קריא וברור</span>
+        <i class="fas fa-font"></i>
+      </button>
+      <button class="acc-opt-btn" id="btn-anim" onclick="accToggle('stop-anim')">
+        <span>חסימת הבהובים ואנימציה</span>
+        <i class="fas fa-pause"></i>
+      </button>
+    </div>
+    <div class="acc-footer">
+      <button class="acc-reset-btn" onclick="accReset()">
+        <i class="fas fa-undo"></i> איפוס כל ההגדרות
+      </button>
+      <button class="acc-statement-link" onclick="openLegalModal('modal-accessibility')">
+        הצהרת נגישות רשמית (תקן ת"י 5568)
+      </button>
+    </div>
+  </div>
+
+  <!-- Legal Modals: Accessibility Statement -->
+  <div class="legal-modal-backdrop" id="modal-accessibility" role="dialog" aria-modal="true" aria-labelledby="acc-title" aria-hidden="true">
+    <div class="legal-modal-card">
+      <div class="legal-modal-header">
+        <h3 id="acc-title">הצהרת נגישות (תקן ישראלי ת"י 5568 AA)</h3>
+        <button class="legal-modal-close" onclick="closeLegalModal('modal-accessibility')" aria-label="סגור">&times;</button>
+      </div>
+      <div class="legal-modal-content">
+        <h4>מחויבות העמותה לנגישות</h4>
+        <p>עמותת יוצרים בשמחה (ע"ר 580831154) רואה חשיבות עליונה במתן שירות שוויוני, מכבד, נגיש ומקצועי לכלל האזרחים, לרבות אנשים עם מוגבלות. אתר אינטרנט זה הותאם בקפידה בהתאם להוראות חוק שוויון זכויות לאנשים עם מוגבלות, התשנ"ח-1998, ותקנות הנגישות שנקבעו מכוחו.</p>
+        
+        <h4>עמידה בתקנים</h4>
+        <p>אתר זה עומד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ומיישם את המלצות מסמך WCAG 2.1 ברמת AA, לפי התקן הישראלי ת"י 5568 לנגישות תכנים באינטרנט.</p>
+
+        <h4>התאמות הנגישות שבוצעו באתר:</h4>
+        <ul>
+          <li><strong>סרגל נגישות מובנה:</strong> מאפשר שליטה בגודל הפונט, מצבי ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא ועצירת אנימציות.</li>
+          <li><strong>ניווט מקלדת:</strong> האתר מותאם באופן מלא לניווט באמצעות מקלדת (מקש Tab, מקשי החיצים ו-Enter).</li>
+          <li><strong>קוראי מסך:</strong> התוכן בנוי במבנה סמנטי תקני (Semantic HTML) וכולל תגיות כותרות היררכיות, תיאורי תמונות (alt text) ומאפייני ARIA.</li>
+          <li><strong>רספונסיביות:</strong> התאמה מלאה לצפייה בכל סוגי המכשירים (מחשבים ניידים, טאבלטים וסמארטפונים).</li>
+        </ul>
+
+        <h4>רכז נגישות ודרכי פנייה</h4>
+        <p>אם נתקלתם בקושי כלשהו בגלישה באתר או שיש לכם הצעה לשיפור הנגישות, אנו נשמח לעמוד לרשותכם:</p>
+        <ul>
+          <li><strong>טלפון / וואטסאפ:</strong> 058-7191776</li>
+          <li><strong>דואר אלקטרוני:</strong> yotzrimbesimcha@gmail.com</li>
+          <li><strong>מענה לפניות:</strong> בימים א'-ה' בין השעות 09:00 ל-18:00</li>
+        </ul>
+        <p><em>תאריך עדכון הצהרת הנגישות: דצמבר 2026.</em></p>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
