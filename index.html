@@ -11,25 +11,28 @@
   <meta name="description" content="עמותת יוצרים בשמחה (ע&quot;ר 580831154) פועלת למען שימוח חולים בבתי חולים, אירועי בת מצווה ליתומות, וסיוע נרחב לנזקקים ולמשפחות במצוקה.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --secondary: #f59e0b;
-      --secondary-hover: #d97706;
-      --accent: #ec4899;
-      --accent-purple: #8b5cf6;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --bg-light: #f8fafc;
+      /* Logo Colors */
+      --primary: #013678;           /* Deep Royal Blue */
+      --primary-light: #0175be;     /* Vibrant Joyful Blue */
+      --primary-gradient: linear-gradient(135deg, #013678 0%, #0175be 100%);
+      --secondary: #ffa205;         /* Warm Radiant Amber/Gold */
+      --secondary-dark: #ea8a00;
+      --secondary-gradient: linear-gradient(135deg, #ffa205 0%, #ff6200 100%);
+      --accent-coral: #ff5252;
+      --accent-gold: #ffc72c;
+      --text-dark: #0f1d38;
+      --text-muted: #4b5876;
+      --bg-light: #f7faff;
       --bg-white: #ffffff;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.12);
-      --radius: 20px;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --shadow-sm: 0 4px 12px rgba(1, 54, 120, 0.06);
+      --shadow-md: 0 12px 30px rgba(1, 54, 120, 0.10);
+      --shadow-lg: 0 20px 45px rgba(1, 54, 120, 0.16);
+      --radius: 22px;
     }
 
     * {
@@ -42,83 +45,92 @@
     body {
       background-color: var(--bg-light);
       color: var(--text-dark);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
+    }
+
+    /* Top celebration banner */
+    .top-announcement {
+      background: linear-gradient(90deg, #013678 0%, #0175be 50%, #ffa205 100%);
+      color: white;
+      text-align: center;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
 
     /* Navbar */
     .navbar {
-      position: fixed;
+      position: sticky;
       top: 0;
       right: 0;
       left: 0;
-      height: 80px;
+      height: 82px;
       background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 5%;
       z-index: 1000;
-      box-shadow: var(--shadow-sm);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: 0 4px 20px rgba(1, 54, 120, 0.08);
+      border-bottom: 2px solid rgba(255, 162, 5, 0.25);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
     }
 
     .brand-logo-img {
-      height: 52px;
+      height: 56px;
       width: auto;
-      max-width: 140px;
+      max-width: 150px;
       object-fit: contain;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(1, 54, 120, 0.12);
       background: white;
+      padding: 2px;
+      border: 1px solid rgba(1, 117, 190, 0.15);
+      transition: transform 0.2s ease;
     }
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg, #f59e0b, #ec4899, #3b82f6);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 22px;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+
+    .brand:hover .brand-logo-img {
+      transform: scale(1.03);
     }
 
     .brand-text h1 {
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 23px;
+      font-weight: 900;
       color: var(--primary);
       line-height: 1.1;
       font-family: 'Rubik', sans-serif;
+      letter-spacing: -0.3px;
     }
 
     .brand-text span {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--primary-light);
       letter-spacing: 0.5px;
+      display: block;
+      margin-top: 2px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 22px;
       list-style: none;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--text-dark);
-      font-weight: 500;
+      font-weight: 600;
       font-size: 15px;
       transition: color 0.2s;
     }
@@ -127,26 +139,59 @@
       color: var(--primary-light);
     }
 
-    .btn-donate-nav {
-      background: linear-gradient(135deg, var(--secondary), #ea580c);
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-whatsapp-nav {
+      background: #25d366;
       color: white !important;
-      padding: 10px 22px;
+      padding: 9px 18px;
       border-radius: 50px;
       font-weight: 700;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-whatsapp-nav:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+    }
+
+    .btn-donate-nav {
+      background: var(--secondary-gradient);
+      color: white !important;
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 14.5px;
+      box-shadow: 0 4px 15px rgba(255, 162, 5, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
     }
 
     .btn-donate-nav:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5);
+      box-shadow: 0 8px 22px rgba(255, 162, 5, 0.55);
     }
 
     /* Hero Section */
     .hero {
-      padding: 150px 5% 90px;
-      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 40%),
-                  radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.12), transparent 50%),
+      padding: 85px 5% 90px;
+      background: radial-gradient(circle at 90% 15%, rgba(255, 162, 5, 0.16) 0%, transparent 45%),
+                  radial-gradient(circle at 10% 80%, rgba(1, 117, 190, 0.16) 0%, transparent 48%),
+                  radial-gradient(circle at 50% 50%, rgba(255, 199, 44, 0.08) 0%, transparent 60%),
                   #ffffff;
       text-align: center;
       position: relative;
@@ -156,124 +201,173 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(59, 130, 246, 0.1);
-      color: var(--primary-light);
-      padding: 7px 18px;
+      background: rgba(1, 117, 190, 0.09);
+      color: var(--primary);
+      padding: 8px 22px;
       border-radius: 50px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       margin-bottom: 24px;
-      border: 1px solid rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(1, 117, 190, 0.25);
+      box-shadow: 0 2px 8px rgba(1, 117, 190, 0.08);
+    }
+
+    .badge-pill i {
+      color: var(--secondary);
     }
 
     .hero h2 {
-      font-size: 48px;
+      font-size: 52px;
       font-weight: 900;
       color: var(--primary);
-      max-width: 900px;
+      max-width: 950px;
       margin: 0 auto 24px;
       line-height: 1.25;
       font-family: 'Rubik', sans-serif;
+      letter-spacing: -0.5px;
     }
 
-    .hero h2 span {
-      background: linear-gradient(135deg, #f59e0b, #ec4899);
+    .hero h2 .highlight-joy {
+      background: linear-gradient(135deg, #ffa205 0%, #ff5252 50%, #0175be 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      display: inline-block;
     }
 
     .hero p {
       font-size: 20px;
       color: var(--text-muted);
-      max-width: 760px;
-      margin: 0 auto 36px;
+      max-width: 780px;
+      margin: 0 auto 38px;
       font-weight: 400;
+      line-height: 1.7;
     }
 
     .hero-buttons {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 50px;
+      margin-bottom: 55px;
     }
 
     .btn-main {
-      background: linear-gradient(135deg, var(--secondary), #ea580c);
+      background: var(--secondary-gradient);
       color: white;
       text-decoration: none;
-      padding: 15px 34px;
+      padding: 16px 36px;
       border-radius: 50px;
       font-size: 18px;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
-      transition: all 0.2s ease;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(255, 162, 5, 0.42);
+      transition: all 0.25s ease;
       display: inline-flex;
       align-items: center;
       gap: 10px;
     }
 
     .btn-main:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.45);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(255, 162, 5, 0.52);
+    }
+
+    .btn-whatsapp-hero {
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 17.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.38);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-whatsapp-hero:hover {
+      background: #20bd5a;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.48);
     }
 
     .btn-secondary {
       background: white;
       color: var(--primary);
       text-decoration: none;
-      padding: 15px 30px;
+      padding: 16px 30px;
       border-radius: 50px;
       font-size: 17px;
-      font-weight: 600;
-      border: 2px solid #e2e8f0;
-      transition: all 0.2s ease;
+      font-weight: 700;
+      border: 2px solid rgba(1, 117, 190, 0.22);
+      box-shadow: 0 4px 14px rgba(1, 54, 120, 0.06);
+      transition: all 0.25s ease;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
 
     .btn-secondary:hover {
-      background: #f8fafc;
-      border-color: #cbd5e1;
+      background: #f0f7ff;
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(1, 117, 190, 0.12);
     }
 
     /* Stats Bar */
     .stats-container {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      max-width: 1050px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+      max-width: 1080px;
       margin: 0 auto;
       background: white;
-      padding: 30px;
+      padding: 34px 28px;
       border-radius: var(--radius);
       box-shadow: var(--shadow-md);
-      border: 1px solid #f1f5f9;
+      border: 1px solid rgba(1, 117, 190, 0.14);
+      position: relative;
+    }
+
+    .stats-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 30px;
+      right: 30px;
+      height: 4px;
+      background: linear-gradient(90deg, #ffa205, #0175be, #ff5252);
+      border-radius: 4px 4px 0 0;
     }
 
     .stat-item {
       text-align: center;
+      padding: 10px 14px;
     }
 
     .stat-number {
-      font-size: 38px;
-      font-weight: 800;
-      color: var(--primary);
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       font-family: 'Rubik', sans-serif;
       line-height: 1.1;
       margin-bottom: 6px;
     }
 
     .stat-desc {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* Pillars / Programs */
     .section {
-      padding: 90px 5%;
+      padding: 95px 5%;
+      position: relative;
     }
 
     .section-title {
@@ -282,17 +376,18 @@
     }
 
     .section-title h3 {
-      font-size: 36px;
-      font-weight: 800;
+      font-size: 38px;
+      font-weight: 900;
       color: var(--primary);
       font-family: 'Rubik', sans-serif;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
     }
 
     .section-title p {
-      font-size: 18px;
+      font-size: 19px;
       color: var(--text-muted);
-      max-width: 650px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
@@ -300,71 +395,94 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 30px;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
     }
 
     .program-card {
       background: white;
-      padding: 36px 30px;
+      padding: 40px 32px;
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
-      border: 1px solid #f1f5f9;
-      transition: all 0.3s ease;
+      border: 1px solid rgba(1, 117, 190, 0.12);
+      transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
+    .program-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: transparent;
+      transition: background 0.3s;
+    }
+
+    .card-hospital::after { background: linear-gradient(90deg, #ff5252, #ffa205); }
+    .card-batmitzvah::after { background: linear-gradient(90deg, #ffa205, #ffc72c); }
+    .card-needy::after { background: linear-gradient(90deg, #0175be, #013678); }
+    .card-workshops::after { background: linear-gradient(90deg, #0175be, #ffa205); }
+
     .program-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-8px);
       box-shadow: var(--shadow-lg);
-      border-color: rgba(59, 130, 246, 0.3);
+      border-color: rgba(1, 117, 190, 0.35);
     }
 
     .program-icon-box {
-      width: 65px;
-      height: 65px;
-      border-radius: 18px;
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      margin-bottom: 22px;
+      font-size: 28px;
+      margin-bottom: 24px;
+      transition: transform 0.3s;
     }
 
-    .card-hospital .program-icon-box { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
-    .card-batmitzvah .program-icon-box { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
-    .card-needy .program-icon-box { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
-    .card-workshops .program-icon-box { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
+    .program-card:hover .program-icon-box {
+      transform: scale(1.1) rotate(4deg);
+    }
+
+    .card-hospital .program-icon-box { background: rgba(255, 82, 82, 0.14); color: #ff5252; }
+    .card-batmitzvah .program-icon-box { background: rgba(255, 162, 5, 0.16); color: #ffa205; }
+    .card-needy .program-icon-box { background: rgba(1, 117, 190, 0.14); color: #0175be; }
+    .card-workshops .program-icon-box { background: rgba(1, 54, 120, 0.12); color: #013678; }
 
     .program-card h4 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text-dark);
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--primary);
       margin-bottom: 14px;
       font-family: 'Rubik', sans-serif;
     }
 
     .program-card p {
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.7;
       flex-grow: 1;
     }
 
     /* Video Section */
     .video-section {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      padding: 90px 5%;
+      background: radial-gradient(circle at 10% 20%, rgba(255, 162, 5, 0.12) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 80%, rgba(1, 117, 190, 0.12) 0%, transparent 45%),
+                  linear-gradient(180deg, #f0f6ff 0%, #ffffff 100%);
+      padding: 95px 5%;
     }
 
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 30px;
-      max-width: 1100px;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 34px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -373,53 +491,162 @@
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow-md);
-      border: 1px solid #e2e8f0;
+      border: 1px solid rgba(1, 117, 190, 0.16);
       display: flex;
       flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .video-box:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(255, 162, 5, 0.4);
     }
 
     .video-wrapper {
       position: relative;
-      padding-bottom: 56.25%;
+      padding-bottom: 56.25%; /* 16:9 widescreen ratio */
       height: 0;
-      background: #0f172a;
+      background: #011d42;
+      overflow: hidden;
     }
 
-    .video-wrapper iframe {
+    .video-wrapper video {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
+      object-fit: cover;
       border: 0;
+      background: #011d42;
     }
 
     .video-content {
-      padding: 24px;
+      padding: 26px;
+      background: white;
+    }
+
+    .video-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--secondary);
+      background: rgba(255, 162, 5, 0.12);
+      padding: 4px 12px;
+      border-radius: 30px;
+      margin-bottom: 10px;
     }
 
     .video-content h4 {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       color: var(--primary);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      font-family: 'Rubik', sans-serif;
     }
 
     .video-content p {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* WhatsApp Direct Contact Banner */
+    .whatsapp-card-section {
+      max-width: 1080px;
+      margin: -30px auto 70px;
+      padding: 0 5%;
+    }
+
+    .whatsapp-card-inner {
+      background: linear-gradient(135deg, #013678 0%, #0175be 100%);
+      border-radius: var(--radius);
+      padding: 34px 40px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      box-shadow: 0 16px 36px rgba(1, 54, 120, 0.25);
+      border: 2px solid rgba(255, 162, 5, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .whatsapp-card-inner::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 180px;
+      height: 180px;
+      background: rgba(255, 162, 5, 0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .wa-card-text h4 {
+      font-size: 26px;
+      font-weight: 800;
+      font-family: 'Rubik', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .wa-card-text p {
+      font-size: 16px;
+      color: #e0edff;
+      max-width: 600px;
+    }
+
+    .btn-wa-action {
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 15px 32px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-wa-action:hover {
+      background: #20bd5a;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     /* Donation & Transparency */
     .donation-section {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #012454 0%, #013678 60%, #0175be 100%);
       color: white;
-      padding: 100px 5%;
+      padding: 105px 5%;
       position: relative;
+      overflow: hidden;
+    }
+
+    .donation-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 162, 5, 0.25), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
     }
 
     .donation-container {
-      max-width: 1000px;
+      max-width: 1080px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -428,32 +655,41 @@
     }
 
     .donation-info h3 {
-      font-size: 38px;
-      font-weight: 800;
+      font-size: 40px;
+      font-weight: 900;
       line-height: 1.25;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       font-family: 'Rubik', sans-serif;
     }
 
+    .donation-info h3 span {
+      color: var(--secondary);
+    }
+
     .donation-info p {
-      font-size: 17px;
-      color: #cbd5e1;
-      margin-bottom: 28px;
-      line-height: 1.7;
+      font-size: 17.5px;
+      color: #e2e8f0;
+      margin-bottom: 30px;
+      line-height: 1.75;
     }
 
     .ngo-credentials {
       background: rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 18px 22px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 22px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
       margin-bottom: 24px;
     }
 
     .ngo-credentials div {
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: #e2e8f0;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+      color: #f1f5f9;
+    }
+
+    .ngo-credentials div:last-child {
+      margin-bottom: 0;
     }
 
     .ngo-credentials div strong {
@@ -463,22 +699,23 @@
     .bank-card {
       background: white;
       color: var(--text-dark);
-      padding: 36px 32px;
+      padding: 38px 34px;
       border-radius: var(--radius);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
       position: relative;
+      border: 2px solid rgba(255, 162, 5, 0.3);
     }
 
     .bank-card h4 {
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 24px;
+      font-weight: 900;
       color: var(--primary);
       margin-bottom: 8px;
       font-family: 'Rubik', sans-serif;
     }
 
     .bank-card .subtitle {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-muted);
       margin-bottom: 24px;
       border-bottom: 1px solid #f1f5f9;
@@ -489,128 +726,153 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
+      padding: 12px 0;
       border-bottom: 1px dashed #e2e8f0;
-      font-size: 15px;
+      font-size: 15.5px;
     }
 
     .bank-detail-row .label {
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .bank-detail-row .val {
-      font-weight: 700;
-      color: var(--text-dark);
+      font-weight: 800;
+      color: var(--primary);
     }
 
     .copy-btn {
       width: 100%;
-      margin-top: 24px;
-      background: linear-gradient(135deg, var(--secondary), #ea580c);
+      margin-top: 26px;
+      background: var(--secondary-gradient);
       color: white;
       border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 700;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
-      transition: all 0.2s;
+      box-shadow: 0 8px 20px rgba(255, 162, 5, 0.42);
+      transition: all 0.25s;
     }
 
     .copy-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.45);
+      box-shadow: 0 10px 26px rgba(255, 162, 5, 0.52);
     }
 
-    /* WhatsApp floating button */
+    /* WhatsApp floating button with pulse */
     .whatsapp-float {
       position: fixed;
-      bottom: 25px;
-      left: 25px;
+      bottom: 28px;
+      left: 28px;
       background: #25d366;
       color: white;
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
-      z-index: 999;
+      font-size: 34px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+      z-index: 9999;
       text-decoration: none;
-      transition: transform 0.2s;
+      transition: transform 0.25s, box-shadow 0.25s;
+      animation: wa-pulse 2.2s infinite;
     }
 
     .whatsapp-float:hover {
-      transform: scale(1.08);
+      transform: scale(1.12);
+      box-shadow: 0 14px 30px rgba(37, 211, 102, 0.6);
+    }
+
+    @keyframes wa-pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6), 0 10px 25px rgba(37, 211, 102, 0.45);
+      }
+      70% {
+        box-shadow: 0 0 0 18px rgba(37, 211, 102, 0), 0 10px 25px rgba(37, 211, 102, 0.45);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 25px rgba(37, 211, 102, 0.45);
+      }
     }
 
     /* Footer */
     footer {
-      background: #0b1329;
+      background: #011838;
       color: #94a3b8;
-      padding: 50px 5% 30px;
-      font-size: 14px;
+      padding: 55px 5% 30px;
+      font-size: 14.5px;
+      border-top: 3px solid var(--secondary);
     }
 
     .footer-content {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 30px;
+      gap: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 32px;
       margin-bottom: 25px;
     }
 
     .footer-brand {
       color: white;
-      font-weight: 700;
-      font-size: 18px;
+      font-weight: 800;
+      font-size: 19px;
     }
 
     .footer-links a {
       color: #cbd5e1;
       text-decoration: none;
-      margin-left: 20px;
+      margin-left: 22px;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
     .footer-links a:hover {
-      color: white;
+      color: var(--secondary);
     }
 
     .footer-bottom {
       text-align: center;
-      font-size: 13px;
+      font-size: 13.5px;
+      color: #7e8fa6;
     }
 
     /* Mobile Responsive */
     @media (max-width: 868px) {
-      .navbar { padding: 0 20px; height: 70px; }
+      .navbar { padding: 0 16px; height: 72px; }
       .nav-links { display: none; }
-      .hero { padding: 120px 20px 60px; }
+      .hero { padding: 50px 16px 50px; }
       .hero h2 { font-size: 32px; }
-      .hero p { font-size: 17px; }
+      .hero p { font-size: 16.5px; }
       .donation-container { grid-template-columns: 1fr; gap: 40px; }
       .stats-container { grid-template-columns: 1fr 1fr; }
+      .whatsapp-card-inner { padding: 26px 20px; text-align: center; justify-content: center; }
+      .btn-wa-action { width: 100%; justify-content: center; }
+      .video-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/972587191776?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A4%D7%A0%D7%99%D7%AA%D7%99%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%9E%D7%95%D7%AA%D7%AA%20%D7%99%D7%95%D7%A6%D7%A8%D7%99%D7%9D%20%D7%91%D7%A9%D7%9E%D7%97%D7%94" target="_blank" class="whatsapp-float" title="פנייה בוואטסאפ">
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement">
+    <i class="fas fa-heart"></i> עמותת יוצרים בשמחה (ע"ר 580831154) • מביאים אור וחיוך לילדים חולים, יתומות ומשפחות נזקקות
+  </div>
+
+  <!-- Floating WhatsApp Action Button -->
+  <a href="https://wa.me/972587191776?text=שלום%20עמותת%20יוצרים%20בשמחה,%20אני%20פונה%20בעקבות%20האתר" target="_blank" class="whatsapp-float" title="פנייה ישירה לאברמי בוואטסאפ (058-7191776)">
     <i class="fab fa-whatsapp"></i>
   </a>
 
@@ -627,8 +889,15 @@
       <li><a href="#about">אודות</a></li>
       <li><a href="#programs">פעילויות העמותה</a></li>
       <li><a href="#videos">רואים את השמחה</a></li>
-      <li><a href="#donate" class="btn-donate-nav"><i class="fas fa-hand-holding-heart"></i> היו שותפים לעשייה</a></li>
     </ul>
+    <div class="nav-actions">
+      <a href="https://wa.me/972587191776?text=שלום%20עמותת%20יוצרים%20בשמחה,%20אני%20פונה%20בעקבות%20האתר" target="_blank" class="btn-whatsapp-nav">
+        <i class="fab fa-whatsapp"></i> וואטסאפ
+      </a>
+      <a href="#donate" class="btn-donate-nav">
+        <i class="fas fa-hand-holding-heart"></i> היו שותפים
+      </a>
+    </div>
   </header>
 
   <!-- Hero Section -->
@@ -638,7 +907,7 @@
       עמותת יוצרים בשמחה (ע"ר 580831154)
     </div>
     <h2>
-      מכניסים <span>אור, שמחה ותקווה</span><br>
+      מכניסים <span class="highlight-joy">אור, שמחה ותקווה</span><br>
       במקומות שבהם הכי זקוקים להם
     </h2>
     <p>
@@ -649,8 +918,12 @@
         <i class="fas fa-gift"></i>
         קחו חלק בעשייה
       </a>
+      <a href="https://wa.me/972587191776?text=שלום%20עמותת%20יוצרים%20בשמחה,%20אני%20פונה%20בעקבות%20האתר" target="_blank" class="btn-whatsapp-hero">
+        <i class="fab fa-whatsapp"></i>
+        דברו איתנו בוואטסאפ
+      </a>
       <a href="#videos" class="btn-secondary">
-        <i class="fas fa-play"></i>
+        <i class="fas fa-play-circle"></i>
         צפו בפעילויות בשטח
       </a>
     </div>
@@ -730,7 +1003,7 @@
     </div>
   </section>
 
-  <!-- Videos Section -->
+  <!-- Videos Section - Native HTML5 Video -->
   <section class="video-section" id="videos">
     <div class="section-title">
       <h3>רואים את השמחה בעיניים</h3>
@@ -741,9 +1014,13 @@
       <!-- Video 1 -->
       <div class="video-box">
         <div class="video-wrapper">
-          <iframe src="https://drive.google.com/file/d/1yFqNdCJonE1QLR-sanA3X3HhuEaklbli/preview" allow="autoplay; fullscreen"></iframe>
+          <video controls playsinline preload="metadata" poster="videos/video1-poster.jpg">
+            <source src="videos/video1.mp4" type="video/mp4">
+            דפדפנך אינו תומך בהפעלת וידאו.
+          </video>
         </div>
         <div class="video-content">
+          <div class="video-tag"><i class="fas fa-play"></i> צפו בפעילות</div>
           <h4>הרקדות ואנרגיה שמדביקות את כולם</h4>
           <p>הפעלות קצביות ומרגשות עם מקפצות וציוד ייחודי שפותחות את הלב ומעלות חיוך על כל פנים.</p>
         </div>
@@ -752,9 +1029,13 @@
       <!-- Video 2 -->
       <div class="video-box">
         <div class="video-wrapper">
-          <iframe src="https://drive.google.com/file/d/1gwNSePpmPfehjWg9qS6mb4JzFZpZ12-a/preview" allow="autoplay; fullscreen"></iframe>
+          <video controls playsinline preload="metadata" poster="videos/video2-poster.jpg">
+            <source src="videos/video2.mp4" type="video/mp4">
+            דפדפנך אינו תומך בהפעלת וידאו.
+          </video>
         </div>
         <div class="video-content">
+          <div class="video-tag"><i class="fas fa-play"></i> צפו בפעילות</div>
           <h4>מתחמי פעילות בטוחים ושמחים</h4>
           <p>ציוד הפעלה מגוון המותאם לילדים, המאפשר לכל אחד להשתתף, לקפוץ, לשמוח ולהרגיש אהוב.</p>
         </div>
@@ -762,20 +1043,35 @@
     </div>
   </section>
 
+  <!-- WhatsApp Action Card Section -->
+  <div class="whatsapp-card-section">
+    <div class="whatsapp-card-inner">
+      <div class="wa-card-text">
+        <h4>רוצים להזמין פעילות, להתנדב או לתרום?</h4>
+        <p>אברמי בלום, מנהל העמותה, זמין ישירות בוואטסאפ לכל שאלה, רעיון או שיתוף פעולה מרגש.</p>
+      </div>
+      <a href="https://wa.me/972587191776?text=שלום%20עמותת%20יוצרים%20בשמחה,%20אני%20פונה%20בעקבות%20האתר" target="_blank" class="btn-wa-action">
+        <i class="fab fa-whatsapp" style="font-size: 24px;"></i>
+        פנייה ישירה בוואטסאפ
+      </a>
+    </div>
+  </div>
+
   <!-- Donation & Transparency Section -->
   <section class="donation-section" id="donate">
     <div class="donation-container">
       <div class="donation-info">
-        <h3>היו שותפים בהדלקת האור</h3>
+        <h3>היו שותפים <span>בהדלקת האור</span></h3>
         <p>
           כל תרומה שלכם מאפשרת לנו להגיע לעוד ילד במחלקה, לעוד נערה יתומה שמחכה לחגוג את בת המצווה שלה, ולעוד משפחה שנמצאת במצוקה. יחד איתכם, אנחנו יוצרים שמחה אמיתית.
         </p>
 
         <div class="ngo-credentials">
-          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 6px;"></i> <strong>שם רשמי:</strong> עמותת יוצרים בשמחה (ע"ר)</div>
-          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 6px;"></i> <strong>מספר עמותה:</strong> 580831154</div>
-          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 6px;"></i> <strong>כתובת:</strong> תלמוד ירושלמי 22, בית שמש</div>
-          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 6px;"></i> <strong>מייל רשמי:</strong> yotzrimbesimcha@gmail.com</div>
+          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 8px;"></i> <strong>שם רשמי:</strong> עמותת יוצרים בשמחה (ע"ר)</div>
+          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 8px;"></i> <strong>מספר עמותה:</strong> 580831154</div>
+          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 8px;"></i> <strong>כתובת:</strong> תלמוד ירושלמי 22, בית שמש</div>
+          <div><i class="fas fa-check-circle" style="color: #22c55e; margin-left: 8px;"></i> <strong>מייל רשמי:</strong> yotzrimbesimcha@gmail.com</div>
+          <div><i class="fab fa-whatsapp" style="color: #25d366; margin-left: 8px;"></i> <strong>טלפון ו-WhatsApp:</strong> 058-7191776</div>
         </div>
       </div>
 
@@ -813,7 +1109,7 @@
   <footer>
     <div class="footer-content">
       <div class="footer-brand" style="display: flex; align-items: center; gap: 14px;">
-        <img src="logo.jpg" alt="עמותת יוצרים בשמחה" style="height: 48px; width: auto; border-radius: 8px; background: white; padding: 2px;">
+        <img src="logo.jpg" alt="עמותת יוצרים בשמחה" style="height: 50px; width: auto; border-radius: 10px; background: white; padding: 2px;">
         <span>עמותת יוצרים בשמחה (ע"ר 580831154)</span>
       </div>
       <div class="footer-links">
@@ -821,11 +1117,12 @@
         <a href="#programs">פעילויות</a>
         <a href="#videos">סרטונים</a>
         <a href="#donate">תרומות</a>
-        <a href="mailto:yotzrimbesimcha@gmail.com">יצירת קשר</a>
+        <a href="https://wa.me/972587191776?text=שלום%20עמותת%20יוצרים%20בשמחה,%20אני%20פונה%20בעקבות%20האתר" target="_blank" style="color: #25d366;"><i class="fab fa-whatsapp"></i> וואטסאפ (058-7191776)</a>
+        <a href="mailto:yotzrimbesimcha@gmail.com">מייל רשמי</a>
       </div>
     </div>
     <div class="footer-bottom">
-      &copy; 2026 עמותת יוצרים בשמחה. כל הזכויות שמורות. נבנה באהבה למען הקהילה.
+      &copy; 2026 עמותת יוצרים בשמחה (ע"ר 580831154). כל הזכויות שמורות. נבנה באהבה למען הקהילה.
     </div>
   </footer>
 
