@@ -1471,6 +1471,20 @@
       stopAnim: false
     };
 
+    
+    function toggleAccDrawer() {
+      const drawer = document.getElementById('accDrawer');
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains('active');
+      if (isOpen) {
+        drawer.classList.remove('active');
+        drawer.setAttribute('aria-hidden', 'true');
+      } else {
+        drawer.classList.add('active');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+    }
+
     function loadAcc() {
       try {
         const saved = localStorage.getItem('yotzrim_acc');
@@ -1610,7 +1624,7 @@
 
   <!-- Accessibility Floating Button (IS 5568 AA / כיסא גלגלים נגישות) -->
   <!-- Accessibility Floating Button (כיסא גלגלים / נגישות) -->
-  <button class="acc-toggle-btn" id="accToggleBtn" aria-label="פתח תפריט נגישות (כיסא גלגלים)" title="תפריט נגישות">
+  <button class="acc-toggle-btn" id="accToggleBtn" onclick="toggleAccDrawer()" aria-label="פתח תפריט נגישות (כיסא גלגלים)" title="תפריט נגישות">
     <i class="fas fa-wheelchair"></i>
   </button>
 
@@ -1618,7 +1632,7 @@
   <div class="acc-drawer" id="accDrawer" role="dialog" aria-modal="true" aria-label="תפריט התאמות נגישות" aria-hidden="true">
     <div class="acc-header">
       <h3><i class="fas fa-universal-access"></i> תפריט נגישות</h3>
-      <button class="acc-close-btn" id="accCloseBtn" aria-label="סגור תפריט נגישות">&times;</button>
+      <button class="acc-close-btn" id="accCloseBtn" onclick="toggleAccDrawer()" aria-label="סגור תפריט נגישות">&times;</button>
     </div>
     <div class="acc-body">
       <button class="acc-opt-btn" onclick="accToggle('font-up')">
